@@ -1,0 +1,86 @@
+# Upptime configuration for status.arveleht.eu.
+#
+# This file is read by `upptime/uptime-monitor-action@v1` to ping a
+# set of URLs on a schedule and produce a public status page in the
+# `gh-pages` branch of whatever repo it lives in. See the sibling
+# `.github/workflows/` files for the schedule + actions that consume
+# this config.
+#
+# Extracting this into its own repo: copy everything under `status/`
+# to a new repo `kakopkak/arveleht-status`, run `npm install -g
+# @upptime/uptime-monitor`, enable GitHub Pages on the `gh-pages`
+# branch, and point DNS for `status.arveleht.eu` at
+# `kakopkak.github.io` via CNAME.
+
+owner: kakopkak
+repo: arveleht-status
+
+sites:
+  - name: Arveleht — landing
+    url: https://arveleht.eu/
+    expectedStatusCodes:
+      - 200
+
+  - name: Arveleht — /pricing
+    url: https://arveleht.eu/pricing
+    expectedStatusCodes:
+      - 200
+
+  - name: Arveleht — /docs
+    url: https://arveleht.eu/docs
+    expectedStatusCodes:
+      - 200
+
+  - name: Arveleht — /invoices/new (auth-gated)
+    url: https://arveleht.eu/invoices/new
+    # Expect 302 or 307 (redirect to /login when signed out). Treat
+    # anything in the 300s as healthy for this endpoint.
+    expectedStatusCodes:
+      - 200
+      - 302
+      - 307
+
+  - name: Arveleht — Auth.js providers
+    url: https://arveleht.eu/api/auth/providers
+    expectedStatusCodes:
+      - 200
+
+  - name: Arveleht — Storecove webhook
+    url: https://arveleht.eu/api/webhooks/storecove?event=healthcheck&tag=upptime
+    method: GET
+    expectedStatusCodes:
+      - 200
+
+status-website:
+  cname: status.arveleht.eu
+  name: Arveleht status
+  logoUrl: ""
+  introTitle: "Arveleht — uptime + incident history"
+  introMessage: |
+    Every service Arveleht exposes to customers is probed every five
+    minutes from GitHub Actions. Incident history + response-time
+    numbers are public — nothing is reported after the fact, nothing
+    is smoothed over.
+  navbar:
+    - title: Status
+      href: /
+    - title: Arveleht
+      href: https://arveleht.eu/
+    - title: Repository
+      href: https://github.com/kakopkak/arveleht-status
+
+assignees:
+  - kakopkak
+
+# Open a GitHub issue when a URL fails; close automatically when it
+# recovers. The issue also becomes the customer-visible "incident" on
+# the public status page.
+i18n:
+  activeIncidents: Active incidents
+  allSystemsOperational: All systems operational
+  incidentReport: Incident report
+  incidentReportTitle: "Incident: {name}"
+  openIncident: Incident open
+  pastIncidents: Past incidents
+  responseTime: Response time
+  totalUptime: Total uptime
